@@ -1,0 +1,98 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|d:\\dynamic\\1. work\\1. frame\\5. point scanner\\6. wpf\\point_scanner\\views\\sensor\\spectrumwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|solutionrelative:views\\sensor\\spectrumwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\views\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|solutionrelative:views\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\views\\sensor\\spectrumwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|solutionrelative:views\\sensor\\spectrumwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\views\\sensor\\sensorparameterpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2446A166-C1D4-4F6C-B6A8-A345E96E4738}|PointScanner.csproj|solutionrelative:views\\sensor\\sensorparameterpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 273,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SensorParameterPanel.xaml",
+              "DocumentMoniker": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SensorParameterPanel.xaml",
+              "RelativeDocumentMoniker": "Views\\Sensor\\SensorParameterPanel.xaml",
+              "ToolTip": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SensorParameterPanel.xaml",
+              "RelativeToolTip": "Views\\Sensor\\SensorParameterPanel.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-08T12:54:00.539Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SpectrumWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SpectrumWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\Sensor\\SpectrumWindow.xaml.cs",
+              "ToolTip": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SpectrumWindow.xaml.cs",
+              "RelativeToolTip": "Views\\Sensor\\SpectrumWindow.xaml.cs",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAIwPUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T12:51:49.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SpectrumWindow.xaml",
+              "DocumentMoniker": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SpectrumWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Sensor\\SpectrumWindow.xaml",
+              "ToolTip": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\Sensor\\SpectrumWindow.xaml",
+              "RelativeToolTip": "Views\\Sensor\\SpectrumWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-08T12:51:41.99Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml.cs",
+              "ToolTip": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAQwE0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T12:47:23.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
+              "ToolTip": "D:\\Dynamic\\1. Work\\1. Frame\\5. Point Scanner\\6. WPF\\Point_Scanner\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-08T12:44:46.442Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

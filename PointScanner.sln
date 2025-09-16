@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PointScanner", "PointScanner.csproj", "{2446A166-C1D4-4F6C-B6A8-A345E96E4738}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Debug|x64.ActiveCfg = Debug|x64
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Debug|x64.Build.0 = Debug|x64
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Release|x64.ActiveCfg = Release|x64
+		{2446A166-C1D4-4F6C-B6A8-A345E96E4738}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {466CCF40-DEB9-4897-B0FC-10AD6EECED3A}
+	EndGlobalSection
+EndGlobal

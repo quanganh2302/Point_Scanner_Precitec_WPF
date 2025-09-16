@@ -1,0 +1,537 @@
+﻿<UserControl x:Class="PointScanner.Views.Sensor.SensorParameterPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:PointScanner.Views.Sensor"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Expander Grid.Row="0" HorizontalAlignment="Stretch"
+                  Header="Basic settings" Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0" Grid.RowSpan="2" Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Measuring Mode"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="MOD">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Probe"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <ComboBox Grid.Row="1"
+                              Grid.Column="2"
+                              materialDesign:HintAssist.Hint="Probe">
+                        <ComboBoxItem Content="Android" />
+                        <ComboBoxItem Content="iOS" />
+                        <ComboBoxItem Content="Linux" />
+                        <ComboBoxItem Content="Windows" />
+                    </ComboBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Selected Data Output"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="SDO">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Peak Count"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="NOP">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Peak Ordering"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="POD">
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Expander>
+        <Expander Grid.Row="1"
+                  HorizontalAlignment="Stretch"
+                  Header="Sample Rate settings"
+                  Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Scan Rate"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="SHZ">
+                    </TextBox>
+                </Grid>
+
+            </StackPanel>
+        </Expander>
+        <Expander Grid.Row="2"
+                  HorizontalAlignment="Stretch"
+                  Header="Exposure/Illumination"
+                  Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Auto Adapt LED"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <CheckBox Grid.Column="2"
+                              Grid.Row="1"
+                              Style="{StaticResource MaterialDesignCheckBox}" />
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="CCD Exposure Level"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="AAL">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Lamp Intensity"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="LAI">
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Expander>
+        <Expander Grid.Row="3"
+                  HorizontalAlignment="Stretch"
+                  Header="Material Settings"
+                  Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Refractive Index"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="SRI">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Abe Number"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="ABE">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Refractive Index Tab"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="SRT">
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Expander>
+        <Expander Grid.Row="4"
+                  HorizontalAlignment="Stretch"
+                  Header="Averaging Settings"
+                  Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Data Avarage"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="AVD">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Spectrum Avarage"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="AVS">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Median Width"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="MED">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Median Percent"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="MEDP">
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Expander>
+        <Expander Grid.Row="5"
+                  HorizontalAlignment="Stretch"
+                  Header="Peak Detection Settings"
+                  Background="{DynamicResource Brush.Bg.Dark}">
+            <StackPanel Margin="24,0,24,8"
+                        Orientation="Vertical"
+                        TextBlock.Foreground="{DynamicResource Brush.Text.Primary}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Peak Detection Threshold"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="THR">
+                    </TextBox>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Background="{DynamicResource Brush.Brand.Primary}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Quality Threshold"
+                               VerticalAlignment="Center"
+                               FontSize="14" />
+                    <TextBox Grid.Column="2"
+                             Grid.Row="1"
+                             VerticalAlignment="Bottom"
+                             Margin="0 0 4 0"
+                             materialDesign:HintAssist.Hint="QTH">
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Expander>
+    </Grid>
+</UserControl>

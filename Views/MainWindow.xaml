@@ -1,0 +1,634 @@
+﻿<Window x:Class="PointScanner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PointScanner"
+        xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+        xmlns:zed="clr-namespace:ZedGraph;assembly=ZedGraph"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:controls="clr-namespace:PointScanner.Views.Controls"
+        xmlns:motor="clr-namespace:PointScanner.Views.Motor"
+        xmlns:sensor="clr-namespace:PointScanner.Views.Sensor"
+        xmlns:behaviors="clr-namespace:PointScanner.Behaviors"
+        mc:Ignorable="d"
+        Background="Transparent"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True"
+        ResizeMode="CanResize"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        Title="MainWindow"
+        Height="800"
+        Width="1050">
+    <Window.Resources>
+        <!-- TabItem Style - Custom Colors with Default Template (keeps underline) -->
+        <Style x:Key="CustomTabItemStyle"
+               TargetType="TabItem">
+            <Setter Property="Padding"
+                    Value="10,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <!-- Use default TabItem template but with custom colors -->
+                        <Border Name="Border"
+                                BorderThickness="1,1,1,0"
+                                BorderBrush="{x:Static SystemColors.ControlLightBrush}"
+                                Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+                                Margin="0,0,0,0">
+                            <ContentPresenter x:Name="ContentSite"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Center"
+                                              ContentSource="Header"
+                                              Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Default state -->
+                            <Trigger Property="IsSelected"
+                                     Value="False">
+                                <Setter Property="Panel.ZIndex"
+                                        Value="100" />
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource Brush.Text.Primary}" />
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="{DynamicResource Brush.Bg.Dark}" />
+                                <Setter TargetName="Border"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource Brush.Border.Strong}" />
+                            </Trigger>
+                            <!-- Selected state with underline -->
+                            <Trigger Property="IsSelected"
+                                     Value="True">
+                                <Setter Property="Panel.ZIndex"
+                                        Value="101" />
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource Brush.Text.Primary}" />
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="{DynamicResource Brush.Bg.Primary}" />
+                                <Setter TargetName="Border"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource Brush.Border.Strong}" />
+                                <Setter TargetName="Border"
+                                        Property="BorderThickness"
+                                        Value="1,1,1,0" />
+                                <!-- Add accent underline -->
+                                <Setter TargetName="Border"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource Brush.Brand.Primary}" />
+                                <Setter TargetName="Border"
+                                        Property="BorderThickness"
+                                        Value="0,0,0,2" />
+                            </Trigger>
+                            <!-- Hover state -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver"
+                                               Value="True" />
+                                    <Condition Property="IsSelected"
+                                               Value="False" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource Brush.Text.Primary}" />
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="{DynamicResource Brush.Border.Strong}" />
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border x:Name="ChromeBorder"
+            Background="{DynamicResource Brush.Bg.Primary}"
+            BorderBrush="{DynamicResource Brush.Brand.Primary}"
+            SnapsToDevicePixels="True"
+            behaviors:WindowResizeBehavior.EnableResize="True"
+            behaviors:WindowResizeBehavior.EdgeThickness="12">
+
+        <Border.Style>
+            <Style TargetType="Border">
+                <!-- Mặc định: không viền -->
+                <Setter Property="BorderThickness"
+                        Value="0" />
+                <Style.Triggers>
+                    <!-- Khi cửa sổ ở trạng thái Normal: có viền -->
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WindowState}"
+                                 Value="Normal">
+                        <Setter Property="BorderThickness"
+                                Value="1" />
+                    </DataTrigger>
+                    <!-- Khi Maximized: bỏ viền -->
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WindowState}"
+                                 Value="Maximized">
+                        <Setter Property="BorderThickness"
+                                Value="0" />
+                        <Setter Property="Padding"
+                                Value="0,6,0,0" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <!--<WindowsFormsHost Name="windowsFormsHost1">
+
+           <zed:ZedGraphControl x:Name="graph"
+                                Width="100"
+                                Height="100" />
+       </WindowsFormsHost>-->
+            <Grid.RowDefinitions>
+                <!--Icon + Menu Assist-->
+                <RowDefinition Height="32" />
+                <!--Main Nav-->
+                <RowDefinition Height="Auto" />
+                <!--Content-->
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid Grid.Row="0"
+                      Height="32"
+                      behaviors:WindowDragBehavior.EnableDrag="True"
+                      Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: logo + Menu -->
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <Image Width="16"
+                               Height="16"
+                               Source="{StaticResource MainIcon}"
+                               Margin="10,0,4,0" />
+                        <Menu materialDesign:MenuAssist.MenuItemsPresenterMargin="0"
+                              Grid.Row="1"
+                              materialDesign:MenuAssist.TopLevelMenuItemHeight="24"
+                              FontFamily="{DynamicResource Font.Family.Primary}"
+                              FontSize="{DynamicResource Font.Size.Body}"
+                              Foreground="{DynamicResource Brush.Text.Primary}">
+                            <MenuItem Header="_File"
+                                      Padding="8 0"
+                                      VerticalAlignment="Center">
+                                <MenuItem Header="Save"
+                                          Icon="{materialDesign:PackIcon Kind=ContentSave}" />
+                                <MenuItem Header="Save As.." />
+                                <MenuItem Header="Exit"
+                                          Icon="{materialDesign:PackIcon Kind=ExitToApp}"
+                                          InputGestureText="Ctrl+E" />
+                                <Separator />
+                                <MenuItem Header="Excellent"
+                                          IsCheckable="True"
+                                          IsChecked="True" />
+                                <MenuItem Header="Rubbish"
+                                          IsCheckable="True" />
+                                <MenuItem Header="Dig Deeper"
+                                          InputGestureText="Ctrl+D">
+                                    <MenuItem Header="Enlightenment?"
+                                              IsCheckable="True" />
+                                    <MenuItem Header="Disappointment"
+                                              IsCheckable="True" />
+                                </MenuItem>
+                                <MenuItem Header="Look Deeper"
+                                          InputGestureText="Ctrl+D">
+                                    <MenuItem Header="Plain" />
+                                    <MenuItem Header="Ice Cream" />
+                                </MenuItem>
+                            </MenuItem>
+                            <MenuItem Header="_Edit"
+                                      Padding="8 0">
+                                <MenuItem Command="Cut"
+                                          Header="_Cut"
+                                          Icon="{materialDesign:PackIcon Kind=ContentCut}" />
+                                <MenuItem Command="Copy"
+                                          Header="_Copy"
+                                          Icon="{materialDesign:PackIcon Kind=ContentCopy}" />
+                                <MenuItem Command="Paste"
+                                          Header="_Paste"
+                                          Icon="{materialDesign:PackIcon Kind=ContentPaste}" />
+                            </MenuItem>
+                            <MenuItem Header="Camera"
+                                      Padding="8 0"
+                                      VerticalAlignment="Center">
+                                <MenuItem DataContext="{Binding SensorConnect}"
+                                          Command="{Binding ToggleConnectCommand}">
+                                    <MenuItem.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <ToggleButton Grid.Column="0"
+                                                          Focusable="False"
+                                                          IsHitTestVisible="False"
+                                                          IsChecked="{Binding IsConnected, Mode=OneWay}"
+                                                          ToolTip="Sensor connection status" />
+
+                                            <TextBlock Grid.Column="2"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text"
+                                                                Value="Connect" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsConnected}"
+                                                                         Value="True">
+                                                                <Setter Property="Text"
+                                                                        Value="Disconnect" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </MenuItem.Header>
+                                </MenuItem>
+
+                                <MenuItem Header="Item 2" />
+                                <MenuItem Header="Item 3" />
+                            </MenuItem>
+                            <!-- Scope menu bindings to Motor VM -->
+                            <MenuItem Header="_Motor"
+                                      Padding="8 0"
+                                      VerticalAlignment="Center"
+                                      DataContext="{Binding Motor}">
+                                <!-- CONNECT with switch on the left -->
+                                <MenuItem >
+                                    <MenuItem.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+
+                                            <!-- status switch (display only) -->
+                                            <ToggleButton Grid.Column="0"
+                                                          Focusable="False"
+                                                          Command="{Binding ToggleConnectCommand}"
+                                                          IsChecked="{Binding IsConnected, Mode=OneWay}"
+                                                          ToolTip="Motor connection status" />
+
+                                            <!-- dynamic label -->
+                                            <TextBlock Grid.Column="2"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text"
+                                                                Value="Connect" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsConnected}"
+                                                                         Value="True">
+                                                                <Setter Property="Text"
+                                                                        Value="Disconnect" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </MenuItem.Header>
+                                </MenuItem>
+
+
+                                <MenuItem Header="Start Monitor"
+                                          Command="{Binding StartMonitorCommand}" />
+                                <MenuItem Header="Commutate"
+                                          Command="{Binding CommuitedCommand}" />
+                                <Separator />
+
+
+                                <MenuItem Command="{Binding ToggleAxesCommand}">
+                                    <MenuItem.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+
+                                            <!-- axes enabled status (display only) -->
+                                            <ToggleButton Grid.Column="0"
+                                                          Focusable="False"
+                                                          IsHitTestVisible="False"
+                                                          IsChecked="{Binding AreAxesEnabled, Mode=OneWay}"
+                                                          ToolTip="Axes enabled status" />
+
+
+                                            <TextBlock Grid.Column="2"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text"
+                                                                Value="Enable Axes" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding AreAxesEnabled}"
+                                                                         Value="True">
+                                                                <Setter Property="Text"
+                                                                        Value="Disable Axes" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </MenuItem.Header>
+                                </MenuItem>
+
+
+                                <Separator />
+                                <MenuItem Header="Stop Axes"
+                                          Command="{Binding HaltAllCommand}"
+                                          Icon="{materialDesign:PackIcon Kind=PauseCircleOutline}" />
+                                <MenuItem Header="Zero X"
+                                          Command="{Binding SetZeroXCommand}" />
+                                <MenuItem Header="Zero Y"
+                                          Command="{Binding SetZeroYCommand}" />
+                            </MenuItem>
+                        </Menu>
+                    </StackPanel>
+
+                    <!-- Right: caption buttons -->
+                    <controls:TitleBar Grid.Column="1"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Stretch"
+                                       DataContext="{Binding TitleBar}" />
+                </Grid>
+            </Grid>
+            <ToolBarTray Grid.Row="1"
+                         Background="{DynamicResource Brush.Bg.Primary}">
+                <ToolBar ClipToBounds="False"
+                         Background="{DynamicResource Brush.Bg.Primary}"
+                         Style="{StaticResource MaterialDesignToolBar}">
+                    <TextBox MaxWidth="400"
+                             MinWidth="160"
+                             VerticalAlignment="Top"
+                             ToolTip="Device IP (e.g., 192.168.170.2)"
+                             materialDesign:HintAssist.Hint="IP Sensor Adress"
+                             FontSize="13"
+                             Text="{Binding SensorConnect.IpAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             Background="{DynamicResource Brush.Bg.Primary}"
+                             Foreground="{DynamicResource Brush.Text.Primary}"
+                             AcceptsReturn="True"
+                             Style="{StaticResource MaterialDesignFilledTextBox}"
+                             TextWrapping="Wrap" />
+                    <ToggleButton />
+                    <Button Content="{materialDesign:PackIcon Kind=ContentSave}"
+                            ToolTip="Save" />
+                    <Button Content="{materialDesign:PackIcon Kind=ContentSave}"
+                            ToolTip="Save" />
+                    <Separator />
+                    <ListBox SelectedValuePath="Content"
+                             SelectedValue="{Binding SensorConnect.SelectedDeviceTypeText,
+                                 Mode=TwoWay,
+                                 UpdateSourceTrigger=PropertyChanged}">
+                        <ListBoxItem Content="CHR2"
+                                     ToolTip="Loại CHR2 (DeviceType.Chr2)" />
+                        <ListBoxItem Content="CHR1"
+                                     ToolTip="Loại CHR1 (DeviceType.Chr1)" />
+                        <ListBoxItem Content="CHRC"
+                                     ToolTip="CHR C-Mini (DeviceType.ChrCMini)" />
+                        <ListBoxItem Content="CLS "
+                                     ToolTip="MultiChannel (DeviceType.MultiChannel)" />
+                    </ListBox>
+                    <RadioButton Content="Interferometric"
+                                 GroupName="SensorType"
+                                 IsChecked="{Binding IsInterferometerSelected}" />
+                    <RadioButton Content="Confocal"
+                                 GroupName="SensorType"
+                                 IsChecked="{Binding IsConfocalSelected}" />
+                    <Separator />
+                    <materialDesign:Badged Badge="{materialDesign:PackIcon Alert}"
+                                           CornerRadius="5"
+                                           ToolBar.OverflowMode="AsNeeded">
+                        <Button Content="{materialDesign:PackIcon Kind=AirplaneTakeoff}"
+                                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                ToolTip="Badge it up!" />
+                    </materialDesign:Badged>
+                    <Button Content="{materialDesign:PackIcon Kind=ContentPaste}"
+                            ToolBar.OverflowMode="AsNeeded"
+                            Click="OpenSpectrumWindow"
+                            ToolTip="Spectrum view" />
+                    <Button Command="Paste"
+                            Content="{materialDesign:PackIcon Kind=ContentPaste}"
+                            ToolBar.OverflowMode="AsNeeded"
+                            ToolTip="Paste some stuff" />
+
+                    <Separator />
+                    <ListBox SelectionMode="Extended">
+                        <ListBox.ToolTip>
+                            <StackPanel>
+                                <TextBlock Text="MaterialDesignToolToggleListBox" />
+                                <TextBlock Text="Multiple selection" />
+                                <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
+                            </StackPanel>
+                        </ListBox.ToolTip>
+                        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatBold}" />
+                        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatItalic}" />
+                        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatUnderline}" />
+                    </ListBox>
+                    <Separator />
+                    <Label VerticalAlignment="Center"
+                           Content="Font size:" />
+                    <ComboBox>
+                        <ComboBoxItem Content="10" />
+                        <ComboBoxItem Content="12"
+                                      IsSelected="True" />
+                        <ComboBoxItem Content="14" />
+                        <ComboBoxItem Content="16" />
+                    </ComboBox>
+                    <CheckBox Content="Check" />
+                    <Button Content="{materialDesign:PackIcon Kind=Hotel}"
+                            ToolBar.OverflowMode="Always"
+                            ToolTip="Take a nap" />
+
+                    <Separator />
+                    <RadioButton Content="{materialDesign:PackIcon Kind=Radio}"
+                                 GroupName="YYY"
+                                 Style="{StaticResource MaterialDesignToolRadioButton}" />
+                    <RadioButton Content="{materialDesign:PackIcon Kind=EmoticonPoop}"
+                                 GroupName="YYY"
+                                 Style="{StaticResource MaterialDesignToolRadioButton}" />
+                    <Separator />
+                    <ToggleButton />
+                </ToolBar>
+            </ToolBarTray>
+            <Border Grid.Row="2"
+                    Margin="8 0 8 4"
+                    BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"
+                                          MinWidth="390" />
+                        <ColumnDefinition Width="1" />
+                        <ColumnDefinition Width="3*"
+                                          MinWidth="360" />
+
+                    </Grid.ColumnDefinitions>
+                    <!-- Left Panel -->
+                    <Border Background="{DynamicResource Brush.Bg.Dark}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="6*"
+                                               MinHeight="300" />
+                                <RowDefinition Height="2" />
+                                <RowDefinition Height="4*"
+                                               MinHeight="340" />
+
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TabControl Height="Auto"
+                                            Grid.Row="0"
+                                            HorizontalContentAlignment="Left">
+                                    <TabItem Header="XY Map"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer Height="Auto"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          VerticalAlignment="Top">
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                    <TabItem Header="Motor Signal"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer Height="Auto"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          VerticalAlignment="Top"
+                                                          Margin="10,0,10,0">
+                                                <motor:MotorStatusPanel DataContext="{Binding Motor}" />
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                    <TabItem Header="Sencor Parameter"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer Height="Auto"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          VerticalAlignment="Top">
+                                                <sensor:SensorParameterPanel />
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                </TabControl>
+
+                                <Grid Margin="4"
+                                      Grid.Row="1"
+                                      Height="36">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <!-- Left item -->
+                                        <ColumnDefinition Width="*" />
+                                        <!-- Spacer -->
+                                        <ColumnDefinition Width="Auto" />
+                                        <!-- Right item -->
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox Grid.Column="0"
+                                              Content="Show Cameras Only"
+                                              Style="{StaticResource MaterialDesignCheckBox}" />
+                                    <StackPanel Grid.Column="2"
+                                                Orientation="Horizontal">
+
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </Grid>
+
+
+                            <GridSplitter Grid.Row="1"
+                                          Background="Gray"
+                                          HorizontalAlignment="Stretch"
+                                          ResizeBehavior="PreviousAndNext"
+                                          ShowsPreview="True" />
+                            <Border Grid.Row="2">
+                                <TabControl HorizontalContentAlignment="Left">
+                                    <TabItem Header="Features - Basic"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer VerticalAlignment="Top"
+                                                          VerticalScrollBarVisibility="Auto">
+
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                    <TabItem Header="Control Axis"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <motor:ControlAxisPanel x:Name="AxisPanel"
+                                                                    DataContext="{Binding Motor}"
+                                                                    Loaded="OnAxisPanelLoaded" />
+                                        </Border>
+
+                                    </TabItem>
+                                    <TabItem Header="Feature - Sencor"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer VerticalAlignment="Top"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          Margin="10,0,10,0">
+
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                    <TabItem Header="Feature - Motor"
+                                             HorizontalAlignment="Left"
+                                             Style="{StaticResource CustomTabItemStyle}">
+                                        <Border BorderBrush="{DynamicResource Brush.Border.Strong}"
+                                                BorderThickness="1">
+                                            <ScrollViewer VerticalAlignment="Top"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          Margin="10,0,10,0">
+                                                <motor:ControlMotorPanel DataContext="{Binding Motor}" />
+                                            </ScrollViewer>
+                                        </Border>
+                                    </TabItem>
+                                </TabControl>
+                            </Border>
+                        </Grid>
+
+                    </Border>
+
+                    <!-- GridSplitter styled like Material Divider -->
+                    <GridSplitter Grid.Column="1"
+                                  Background="Gray"
+                                  HorizontalAlignment="Stretch"
+                                  ResizeBehavior="PreviousAndNext"
+                                  ShowsPreview="True" />
+
+                    <!-- Right Panel -->
+                    <Border  Background="{DynamicResource Brush.Bg.Dark}"
+                             Padding="10"
+                             Grid.Column="2">
+
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

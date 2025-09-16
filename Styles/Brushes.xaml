@@ -1,0 +1,73 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Background -->
+    <SolidColorBrush x:Key="Brush.Bg.Primary"
+                     Color="{DynamicResource Color.Bg.Primary}" />
+    <SolidColorBrush x:Key="Brush.Bg.Dark"
+                     Color="{DynamicResource Color.Bg.Dark}" />
+    <SolidColorBrush x:Key="Brush.Bg.Surface"
+                     Color="{DynamicResource Color.Bg.Surface}" />
+    <SolidColorBrush x:Key="Brush.Bg.Elevated"
+                     Color="{DynamicResource Color.Bg.Elevated}" />
+    <SolidColorBrush x:Key="Brush.Bg.Selection"
+                     Color="{DynamicResource Color.Bg.Selection}" />
+    <SolidColorBrush x:Key="Brush.Bg.Hover"
+                     Color="{DynamicResource Color.Bg.Hover}" />
+    <SolidColorBrush x:Key="Brush.Bg.Pressed"
+                     Color="{DynamicResource Color.Bg.Pressed}" />
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="Brush.Text.Primary"
+                     Color="{DynamicResource Color.Text.Primary}" />
+    <SolidColorBrush x:Key="Brush.Text.Secondary"
+                     Color="{DynamicResource Color.Text.Secondary}" />
+    <SolidColorBrush x:Key="Brush.Text.Muted"
+                     Color="{DynamicResource Color.Text.Muted}" />
+    <SolidColorBrush x:Key="Brush.Text.Inverted"
+                     Color="{DynamicResource Color.Text.Inverted}" />
+
+    <!-- Brand -->
+    <SolidColorBrush x:Key="Brush.Brand.Primary"
+                     Color="{DynamicResource Color.Brand.Primary}" />
+    <SolidColorBrush x:Key="Brush.Brand.Hover"
+                     Color="{DynamicResource Color.Brand.Hover}" />
+    <SolidColorBrush x:Key="Brush.Brand.Pressed"
+                     Color="{DynamicResource Color.Brand.Pressed}" />
+    <SolidColorBrush x:Key="Brush.Brand.FocusRing"
+                     Color="{DynamicResource Color.Brand.FocusRing}" />
+
+    <!-- Button -->
+    <SolidColorBrush x:Key="Brush.Button.Secondary"
+                     Color="{DynamicResource Color.Button.Secondary}" />
+    <SolidColorBrush x:Key="Brush.Button.Hover"
+                     Color="{DynamicResource Color.Button.Hover}" />
+    <SolidColorBrush x:Key="Brush.Button.Pressed"
+                     Color="{DynamicResource Color.Button.Pressed}" />
+    <SolidColorBrush x:Key="Brush.Button.FocusRing"
+                     Color="{DynamicResource Color.Button.FocusRing}" />
+
+    <!-- Control -->
+    <SolidColorBrush x:Key="Brush.Control.Bg"
+                     Color="{DynamicResource Color.Control.Bg}" />
+    <SolidColorBrush x:Key="Brush.Control.Border"
+                     Color="{DynamicResource Color.Control.Border}" />
+    <SolidColorBrush x:Key="Brush.Control.BorderFocus"
+                     Color="{DynamicResource Color.Control.BorderFocus}" />
+
+    <!-- Semantic -->
+    <SolidColorBrush x:Key="Brush.Success"
+                     Color="{DynamicResource Color.Success}" />
+    <SolidColorBrush x:Key="Brush.Warning"
+                     Color="{DynamicResource Color.Warning}" />
+    <SolidColorBrush x:Key="Brush.Danger"
+                     Color="{DynamicResource Color.Danger}" />
+    <SolidColorBrush x:Key="Brush.Info"
+                     Color="{DynamicResource Color.Info}" />
+
+    <!-- Dividers -->
+    <SolidColorBrush x:Key="Brush.Border"
+                     Color="{DynamicResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.Border.Strong"
+                     Color="{DynamicResource Color.Border.Strong}" />
+</ResourceDictionary>

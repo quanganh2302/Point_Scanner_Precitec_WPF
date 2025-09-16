@@ -1,0 +1,211 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:behaviors="clr-namespace:PointScanner.Behaviors">
+
+    <!-- ========= Font families ========= -->
+    <FontFamily x:Key="Font.Family.Primary">Roboto</FontFamily>
+    <FontFamily x:Key="Font.Family.Mono">Cascadia Mono</FontFamily>
+
+    <!-- ========= Font sizes ========= -->
+    <sys:Double x:Key="Font.Size.H1">24</sys:Double>
+    <sys:Double x:Key="Font.Size.H2">20</sys:Double>
+    <sys:Double x:Key="Font.Size.H3">16</sys:Double>
+    <sys:Double x:Key="Font.Size.Body">14</sys:Double>
+    <sys:Double x:Key="Font.Size.Small">12</sys:Double>
+    <sys:Double x:Key="Font.Size.Caption">11</sys:Double>
+
+    <!-- ========= Font weights ========= -->
+    <FontWeight x:Key="Font.Weight.Regular">Normal</FontWeight>
+    <FontWeight x:Key="Font.Weight.Medium">SemiBold</FontWeight>
+    <FontWeight x:Key="Font.Weight.Bold">Bold</FontWeight>
+
+    <!-- ========= TextBlock default ========= -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily"
+                Value="{DynamicResource Font.Family.Primary}" />
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.Body}" />
+        <Setter Property="FontWeight"
+                Value="{DynamicResource Font.Weight.Regular}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="TextWrapping"
+                Value="Wrap" />
+        <Setter Property="TextTrimming"
+                Value="CharacterEllipsis" />
+        <Setter Property="TextOptions.TextFormattingMode"
+                Value="Ideal" />
+        <Setter Property="TextOptions.TextRenderingMode"
+                Value="Auto" />
+        <Setter Property="SnapsToDevicePixels"
+                Value="True" />
+    </Style>
+
+    <Style x:Key="Text.H1"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.H1}" />
+        <Setter Property="FontWeight"
+                Value="{DynamicResource Font.Weight.Bold}" />
+    </Style>
+
+    <Style x:Key="Text.H2"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.H2}" />
+        <Setter Property="FontWeight"
+                Value="{DynamicResource Font.Weight.Medium}" />
+    </Style>
+
+    <Style x:Key="Text.H3"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.H3}" />
+        <Setter Property="FontWeight"
+                Value="{DynamicResource Font.Weight.Medium}" />
+    </Style>
+
+    <Style x:Key="Text.Body"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}" />
+
+    <Style x:Key="Text.Small"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.Small}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Secondary}" />
+    </Style>
+
+    <Style x:Key="Text.Caption"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.Caption}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Muted}" />
+        <Setter Property="TextWrapping"
+                Value="NoWrap" />
+    </Style>
+
+    <Style x:Key="Text.Mono"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontFamily"
+                Value="{DynamicResource Font.Family.Mono}" />
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.Small}" />
+    </Style>
+
+
+    <Style x:Key="Text.Color.Primary"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Primary}" />
+    </Style>
+    <Style x:Key="Text.Color.Secondary"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Secondary}" />
+    </Style>
+    <Style x:Key="Text.Color.Muted"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Muted}" />
+    </Style>
+    <Style x:Key="Text.Color.Inverted"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Inverted}" />
+    </Style>
+
+    <Style x:Key="Text.Color.Brand"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Brand.Primary}" />
+    </Style>
+    <Style x:Key="Text.Color.Success"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Success}" />
+    </Style>
+    <Style x:Key="Text.Color.Warning"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Warning}" />
+    </Style>
+    <Style x:Key="Text.Color.Danger"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Danger}" />
+    </Style>
+    <Style x:Key="Text.Color.Info"
+           TargetType="TextBlock">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Info}" />
+    </Style>
+
+    <!-- ========= Link/Hover for Hyperlink ========= -->
+    <Style TargetType="Hyperlink"
+           x:Key="Text.Link">
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Brand.Primary}" />
+        <Setter Property="TextDecorations"
+                Value="{x:Null}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource Brush.Brand.Hover}" />
+                <Setter Property="TextDecorations"
+                        Value="Underline" />
+                <Setter Property="Cursor"
+                        Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ========= TextBlock có hover màu tuỳ biến (dùng attached property behaviors:Hover.Foreground) ========= -->
+    <Style x:Key="Text.Hoverable"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter Property="Foreground"
+                        Value="{Binding RelativeSource={RelativeSource Self},
+                                Path=(behaviors:Hover.Foreground)}" />
+                <Setter Property="Cursor"
+                        Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ========= Text for Button ========= -->
+    <Style x:Key="Text.Button"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontWeight"
+                Value="{DynamicResource Font.Weight.Medium}" />
+        <Setter Property="TextAlignment"
+                Value="Center" />
+        <Setter Property="TextTrimming"
+                Value="None" />
+    </Style>
+
+    <!-- ========= Text form ========= -->
+    <Style x:Key="Text.Label"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize"
+                Value="{DynamicResource Font.Size.Small}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource Brush.Text.Secondary}" />
+    </Style>
+
+</ResourceDictionary>
